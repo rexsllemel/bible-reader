@@ -38,16 +38,18 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props) {
-    const bookName = decodeURIComponent(params.book).charAt(0).toUpperCase() + decodeURIComponent(params.book).slice(1);
-    const chapter = params.chapter;
+    const { book: bookParam, chapter: chapterParam } = params;
+    const bookName = decodeURIComponent(bookParam).charAt(0).toUpperCase() + decodeURIComponent(bookParam).slice(1);
+    const chapter = chapterParam;
     return {
         title: `${bookName} ${chapter} | Cebuano Bible Reader`,
     }
 }
 
 export default function ReadPage({ params }: Props) {
-  const bookName = decodeURIComponent(params.book);
-  const chapterNumber = parseInt(params.chapter, 10);
+  const { book: bookParam, chapter: chapterParam } = params;
+  const bookName = decodeURIComponent(bookParam);
+  const chapterNumber = parseInt(chapterParam, 10);
 
   if (isNaN(chapterNumber)) {
     notFound();
