@@ -60,18 +60,23 @@ export function BibleNav({ isMobile = false }: BibleNavProps) {
               </AccordionTrigger>
               <AccordionContent>
                 <div className="grid grid-cols-5 gap-2 p-2">
-                  {[...Array(book.chapters).keys()].map((i) => (
-                    <Link
-                      key={i}
-                      href={`/read/${book.name.toLowerCase()}/${i + 1}`}
-                      className={cn(
-                        'flex h-8 w-8 items-center justify-center rounded-md text-sm transition-colors hover:bg-accent hover:text-accent-foreground',
-                         pathname === `/read/${book.name.toLowerCase()}/${i + 1}` ? 'bg-primary text-primary-foreground' : 'bg-muted/50'
-                      )}
-                    >
-                      {i + 1}
-                    </Link>
-                  ))}
+                  {[...Array(book.chapters).keys()].map((i) => {
+                    const bookPath = book.name.toLowerCase().replace(/ /g, '%20');
+                    return (
+                      <Link
+                        key={i}
+                        href={`/read/${bookPath}/${i + 1}`}
+                        className={cn(
+                          'flex h-8 w-8 items-center justify-center rounded-md text-sm transition-colors hover:bg-accent hover:text-accent-foreground',
+                          pathname === `/read/${bookPath}/${i + 1}`
+                            ? 'bg-primary text-primary-foreground'
+                            : 'bg-muted/50'
+                        )}
+                      >
+                        {i + 1}
+                      </Link>
+                    );
+                  })}
                 </div>
               </AccordionContent>
             </AccordionItem>
@@ -90,18 +95,23 @@ export function BibleNav({ isMobile = false }: BibleNavProps) {
               </AccordionTrigger>
               <AccordionContent>
                 <div className="grid grid-cols-5 gap-2 p-2">
-                  {[...Array(book.chapters).keys()].map((i) => (
-                    <Link
-                      key={i}
-                      href={`/read/${book.name.toLowerCase()}/${i + 1}`}
-                       className={cn(
-                        'flex h-8 w-8 items-center justify-center rounded-md text-sm transition-colors hover:bg-accent hover:text-accent-foreground',
-                         pathname === `/read/${book.name.toLowerCase()}/${i + 1}` ? 'bg-primary text-primary-foreground' : 'bg-muted/50'
-                      )}
-                    >
-                      {i + 1}
-                    </Link>
-                  ))}
+                  {[...Array(book.chapters).keys()].map((i) => {
+                     const bookPath = book.name.toLowerCase().replace(/ /g, '%20');
+                    return (
+                      <Link
+                        key={i}
+                        href={`/read/${bookPath}/${i + 1}`}
+                        className={cn(
+                          'flex h-8 w-8 items-center justify-center rounded-md text-sm transition-colors hover:bg-accent hover:text-accent-foreground',
+                          pathname === `/read/${bookPath}/${i + 1}`
+                            ? 'bg-primary text-primary-foreground'
+                            : 'bg-muted/50'
+                        )}
+                      >
+                        {i + 1}
+                      </Link>
+                    );
+                  })}
                 </div>
               </AccordionContent>
             </AccordionItem>

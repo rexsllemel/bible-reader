@@ -25,7 +25,7 @@ type Props = {
 };
 
 export async function generateMetadata({ params }: Props) {
-    const bookName = params.book.charAt(0).toUpperCase() + params.book.slice(1);
+    const bookName = decodeURIComponent(params.book).charAt(0).toUpperCase() + decodeURIComponent(params.book).slice(1);
     const chapter = params.chapter;
     return {
         title: `${bookName} ${chapter} | Cebuano Bible Reader`,
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function ReadPage({ params }: Props) {
-  const bookName = params.book;
+  const bookName = decodeURIComponent(params.book);
   const chapterNumber = parseInt(params.chapter, 10);
 
   if (isNaN(chapterNumber)) {
@@ -45,13 +45,14 @@ export default async function ReadPage({ params }: Props) {
     notFound();
   }
 
-  const chapterData = getChapter(bookName, chapterNumber);
+  const chapterData = getChapter(book.name, chapterNumber);
   if (chapterData.length === 0) {
     notFound();
   }
 
-  const prevChapter = chapterNumber > 1 ? `/read/${bookName}/${chapterNumber - 1}` : null;
-  const nextChapter = chapterNumber < book.chapters ? `/read/${bookName}/${chapterNumber + 1}` : null;
+  const bookPath = book.name.toLowerCase().replace(/ /g, '%20');
+  const prevChapter = chapterNumber > 1 ? `/read/${bookPath}/${chapterNumber - 1}` : null;
+  const nextChapter = chapterNumber < book.chapters ? `/read/${bookPath}/${chapterNumber + 1}` : null;
   const bookDisplayName = book.name.charAt(0).toUpperCase() + book.name.slice(1);
 
   return (
