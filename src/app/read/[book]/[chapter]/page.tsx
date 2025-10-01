@@ -35,17 +35,8 @@ type Props = {
   params: { book: string; chapter: string };
 };
 
-export async function generateMetadata({ params }: Props) {
-    const bookParam = params.book;
-    const chapterParam = params.chapter;
-    const bookName = decodeURIComponent(bookParam).charAt(0).toUpperCase() + decodeURIComponent(bookParam).slice(1);
-    const chapter = chapterParam;
-    return {
-        title: `${bookName} ${chapter} | Cebuano Bible Reader`,
-    }
-}
 
-export default function ReadPage({ params }: Props) {
+export default async function ReadPage({ params }: Props) {
   const { book: bookParam, chapter: chapterParam } = params;
   
   const bookName = decodeURIComponent(bookParam);
