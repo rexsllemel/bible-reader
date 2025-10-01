@@ -1,10 +1,8 @@
-import { getChapter, books } from '@/lib/bible-data';
-import { BibleChapterView } from '@/components/bible-chapter-view';
+import { books } from '@/lib/bible-data';
 import { notFound } from 'next/navigation';
 import {
   Pagination,
   PaginationContent,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationNext,
@@ -19,15 +17,27 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import Link from 'next/link';
+import { BibleChapterLoader } from './bible-chapter-loader';
+import { Suspense } from 'react';
 
-export const dynamic = 'force-dynamic';
+export async function generateStaticParams() {
+  const params = books.flatMap(book => {
+    const bookPath = book.name.toLowerCase().replace(/ /g, '%20');
+    return Array.from({ length: book.chapters }, (_, i) => ({
+      book: bookPath,
+      chapter: (i + 1).toString(),
+    }));
+  });
+  return params;
+}
 
 type Props = {
   params: { book: string; chapter: string };
 };
 
 export async function generateMetadata({ params }: Props) {
-    const { book: bookParam, chapter: chapterParam } = params;
+    const bookParam = params.book;
+    const chapterParam = params.chapter;
     const bookName = decodeURIComponent(bookParam).charAt(0).toUpperCase() + decodeURIComponent(bookParam).slice(1);
     const chapter = chapterParam;
     return {
@@ -37,6 +47,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default function ReadPage({ params }: Props) {
   const { book: bookParam, chapter: chapterParam } = params;
+  
   const bookName = decodeURIComponent(bookParam);
   const chapterNumber = parseInt(chapterParam, 10);
 
@@ -46,11 +57,6 @@ export default function ReadPage({ params }: Props) {
 
   const book = books.find(b => b.name.toLowerCase() === bookName.toLowerCase());
   if (!book) {
-    notFound();
-  }
-
-  const chapterData = getChapter(book.name, chapterNumber);
-  if (chapterData.length === 0) {
     notFound();
   }
 
@@ -83,7 +89,9 @@ export default function ReadPage({ params }: Props) {
         {bookDisplayName} Chapter {chapterNumber}
       </h1>
 
-      <BibleChapterView initialVerses={chapterData} />
+      <Suspense fallback={<div>Loading verses...</div>}>
+        <BibleChapterLoader bookName={book.name} chapterNumber={chapterNumber} />
+      </Suspense>
 
       <Pagination>
         <PaginationContent>
