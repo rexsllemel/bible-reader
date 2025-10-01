@@ -20,6 +20,8 @@ import {
 } from "@/components/ui/breadcrumb"
 import Link from 'next/link';
 
+export const dynamic = 'force-dynamic';
+
 type Props = {
   params: { book: string; chapter: string };
 };
