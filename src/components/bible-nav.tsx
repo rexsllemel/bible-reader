@@ -74,7 +74,7 @@ export function BibleNav({ isMobile = false }: BibleNavProps) {
                           href={`/read/${book.name.toLowerCase()}/${i + 1}`}
                           className={cn(
                             'flex h-8 w-8 items-center justify-center rounded-md text-sm transition-colors hover:bg-accent hover:text-accent-foreground',
-                             pathname === `/read/${book.name.toLowerCase()}/${i + 1}` ? 'bg-primary text-primary-foreground' : 'bg-muted'
+                             pathname === `/read/${book.name.toLowerCase()}/${i + 1}` ? 'bg-primary text-primary-foreground' : 'bg-muted/50'
                           )}
                         >
                           {i + 1}
@@ -104,7 +104,7 @@ export function BibleNav({ isMobile = false }: BibleNavProps) {
                           href={`/read/${book.name.toLowerCase()}/${i + 1}`}
                            className={cn(
                             'flex h-8 w-8 items-center justify-center rounded-md text-sm transition-colors hover:bg-accent hover:text-accent-foreground',
-                             pathname === `/read/${book.name.toLowerCase()}/${i + 1}` ? 'bg-primary text-primary-foreground' : 'bg-muted'
+                             pathname === `/read/${book.name.toLowerCase()}/${i + 1}` ? 'bg-primary text-primary-foreground' : 'bg-muted/50'
                           )}
                         >
                           {i + 1}
