@@ -26,19 +26,6 @@ type Props = {
   params: { book: string; chapter: string };
 };
 
-export async function generateStaticParams() {
-    const paths: { book: string; chapter: string }[] = [];
-    books.forEach(book => {
-        for (let i = 1; i <= book.chapters; i++) {
-            paths.push({
-                book: book.name.toLowerCase().replace(/ /g, '%20'),
-                chapter: i.toString(),
-            });
-        }
-    });
-    return paths;
-}
-
 export async function generateMetadata({ params }: Props) {
     const { book: bookParam, chapter: chapterParam } = params;
     const bookName = decodeURIComponent(bookParam).charAt(0).toUpperCase() + decodeURIComponent(bookParam).slice(1);
