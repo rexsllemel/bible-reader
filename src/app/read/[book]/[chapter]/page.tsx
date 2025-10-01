@@ -24,6 +24,19 @@ type Props = {
   params: { book: string; chapter: string };
 };
 
+export async function generateStaticParams() {
+    const paths: { book: string; chapter: string }[] = [];
+    books.forEach(book => {
+        for (let i = 1; i <= book.chapters; i++) {
+            paths.push({
+                book: book.name.toLowerCase().replace(/ /g, '%20'),
+                chapter: i.toString(),
+            });
+        }
+    });
+    return paths;
+}
+
 export async function generateMetadata({ params }: Props) {
     const bookName = decodeURIComponent(params.book).charAt(0).toUpperCase() + decodeURIComponent(params.book).slice(1);
     const chapter = params.chapter;
@@ -32,7 +45,7 @@ export async function generateMetadata({ params }: Props) {
     }
 }
 
-export default async function ReadPage({ params }: Props) {
+export default function ReadPage({ params }: Props) {
   const bookName = decodeURIComponent(params.book);
   const chapterNumber = parseInt(params.chapter, 10);
 
