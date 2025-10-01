@@ -2,9 +2,10 @@ import Link from 'next/link';
 import { Menu, BookOpen } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { BibleNav } from '@/components/bible-nav';
 import { SearchModal } from './search-modal';
+import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 
 export function Header() {
   return (
@@ -17,6 +18,9 @@ export function Header() {
           </Button>
         </SheetTrigger>
         <SheetContent side="left" className="sm:max-w-xs">
+          <SheetTitle>
+            <VisuallyHidden>Navigation Menu</VisuallyHidden>
+          </SheetTitle>
           <BibleNav isMobile={true} />
         </SheetContent>
       </Sheet>
