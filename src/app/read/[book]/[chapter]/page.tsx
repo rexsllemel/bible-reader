@@ -1,0 +1,104 @@
+import { getChapter, books } from '@/lib/bible-data';
+import { BibleChapterView } from '@/components/bible-chapter-view';
+import { notFound } from 'next/navigation';
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb"
+import Link from 'next/link';
+
+type Props = {
+  params: { book: string; chapter: string };
+};
+
+export function generateMetadata({ params }: Props) {
+    const bookName = params.book.charAt(0).toUpperCase() + params.book.slice(1);
+    const chapter = params.chapter;
+    return {
+        title: `${bookName} ${chapter} | Cebuano Bible Reader`,
+    }
+}
+
+export default function ReadPage({ params }: Props) {
+  const bookName = params.book;
+  const chapterNumber = parseInt(params.chapter, 10);
+
+  if (isNaN(chapterNumber)) {
+    notFound();
+  }
+
+  const book = books.find(b => b.name.toLowerCase() === bookName.toLowerCase());
+  if (!book) {
+    notFound();
+  }
+
+  const chapterData = getChapter(bookName, chapterNumber);
+  if (chapterData.length === 0) {
+    notFound();
+  }
+
+  const prevChapter = chapterNumber > 1 ? `/read/${bookName}/${chapterNumber - 1}` : null;
+  const nextChapter = chapterNumber < book.chapters ? `/read/${bookName}/${chapterNumber + 1}` : null;
+  const bookDisplayName = book.name.charAt(0).toUpperCase() + book.name.slice(1);
+
+  return (
+    <div className="flex flex-col gap-4">
+        <Breadcrumb>
+            <BreadcrumbList>
+                <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                    <Link href="/">Home</Link>
+                </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                <BreadcrumbPage>{bookDisplayName}</BreadcrumbPage>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                <BreadcrumbPage>Chapter {chapterNumber}</BreadcrumbPage>
+                </BreadcrumbItem>
+            </BreadcrumbList>
+        </Breadcrumb>
+      
+      <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+        {bookDisplayName} Chapter {chapterNumber}
+      </h1>
+
+      <BibleChapterView initialVerses={chapterData} />
+
+      <Pagination>
+        <PaginationContent>
+          {prevChapter && (
+            <PaginationItem>
+              <PaginationPrevious href={prevChapter} />
+            </PaginationItem>
+          )}
+           <PaginationItem>
+                <PaginationLink href="#" isActive>
+                    {chapterNumber}
+                </PaginationLink>
+            </PaginationItem>
+          {nextChapter && (
+            <PaginationItem>
+              <PaginationNext href={nextChapter} />
+            </PaginationItem>
+          )}
+        </PaginationContent>
+      </Pagination>
+    </div>
+  );
+}
