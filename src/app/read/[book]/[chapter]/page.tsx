@@ -24,7 +24,7 @@ type Props = {
   params: { book: string; chapter: string };
 };
 
-export function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props) {
     const bookName = params.book.charAt(0).toUpperCase() + params.book.slice(1);
     const chapter = params.chapter;
     return {
@@ -32,7 +32,7 @@ export function generateMetadata({ params }: Props) {
     }
 }
 
-export default function ReadPage({ params }: Props) {
+export default async function ReadPage({ params }: Props) {
   const bookName = params.book;
   const chapterNumber = parseInt(params.chapter, 10);
 
